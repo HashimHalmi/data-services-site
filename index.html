@@ -245,8 +245,8 @@ footer .base{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <script>
 {
 /* ---- Settings: fill these in ---- */
-const EMAIL = "";      // e.g. name@example.com
-const TELEGRAM = "";   // Telegram username without @
+const EMAIL = "hashimhalimi2001@gmail.com";
+const TELEGRAM = "ddse2";   // Telegram username without @
 const FORM_ID = "";    // Formspree form id, e.g. "xyzabcd"
 /* --------------------------------- */
 const $ = id => document.getElementById(id);
@@ -294,7 +294,12 @@ $("f").addEventListener("submit", e => {
   out.innerHTML = `${why}${EMAIL ? ` Please email it to <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.` : ""}<br><br>${esc(body)}<br><br><button type="button" class="btn b2" id="cp">Copy message</button>`;
   $("cp").onclick = ev => navigator.clipboard.writeText(body).then(() => { ev.target.textContent = "Copied"; }).catch(() => { ev.target.textContent = "Select the text above to copy it"; });
  };
- if (!FORM_ID) { fallback("Online sending isn't switched on yet, so here is your message to copy."); return; }
+ if (!FORM_ID) {
+  const href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project request: " + v("kind"))}&body=${encodeURIComponent(body)}`;
+  out.innerHTML = `Your message is ready. <a href="${esc(href)}">Open it in your email app</a>, message me on Telegram at <a href="https://t.me/${esc(TELEGRAM)}">@${esc(TELEGRAM)}</a>, or copy it and send it to ${esc(EMAIL)}.<br><br>${esc(body)}<br><br><button type="button" class="btn b2" id="cp">Copy message</button>`;
+  $("cp").onclick = ev => navigator.clipboard.writeText(body).then(() => { ev.target.textContent = "Copied"; }).catch(() => { ev.target.textContent = "Select the text above to copy it"; });
+  return;
+ }
  $("sendbtn").disabled = true; out.textContent = "Sending…";
  fetch(`https://formspree.io/f/${encodeURIComponent(FORM_ID)}`, {method:"POST", headers:{Accept:"application/json"}, body:new FormData($("f"))})
   .then(r => { if (!r.ok) throw 0; out.textContent = "Thank you. Your message was sent and I'll reply by email."; $("f").reset(); })

@@ -1,15 +1,16 @@
 # Data services site
 
-Business website for my freelance data analysis and AI services: analysis reports, dashboards, forecasts and prediction models.
+Business website for my freelance data analysis services: analysis reports, dashboards and forecast models.
 
-It includes a free data health check: visitors drop in a CSV and get a quality score, findings and a 3-month forecast, computed entirely in their browser.
+It includes a free data check: visitors upload an Excel (.xlsx, .xls) or CSV file and get a quality score, findings and a monthly chart. Everything runs in the visitor's browser; no file is uploaded.
 
-The whole site is a single `index.html` with no build step, so it can be served directly with GitHub Pages.
+## Settings
 
-## Run locally
+At the top of the last `<script>` in `index.html`:
 
-Open `index.html` in a browser.
+- `EMAIL` and `TELEGRAM`: shown as direct contact links
+- `FORM_ID`: a Formspree form id, so the contact form sends messages to your inbox and Formspree dashboard
 
-## Publish
+## Third-party code
 
-Settings → Pages → Deploy from a branch → `main` / root. The site then appears at `https://hashimhalmi.github.io/data-services-site/`.
+`vendor/xlsx.full.min.js` is SheetJS Community Edition 0.18.5 (Apache 2.0, see `vendor/SHEETJS-LICENSE`), used to read Excel files.

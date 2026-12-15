@@ -1,6 +1,8 @@
 # Data services site
 
-One-page website for my freelance data analysis and machine learning services: analysis reports, dashboards, prediction models and research statistics.
+Business website for my freelance data analysis and AI services: analysis reports, dashboards, forecasts and prediction models.
+
+It includes a free data health check: visitors drop in a CSV and get a quality score, findings and a 3-month forecast, computed entirely in their browser.
 
 The whole site is a single `index.html` with no build step, so it can be served directly with GitHub Pages.
 

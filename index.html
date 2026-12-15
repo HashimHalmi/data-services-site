@@ -3,183 +3,554 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hashim Halimi data services</title>
-<meta name="claude:search" content="A one-page website for a freelance data analyst and machine learning engineer. Visitors read the services, see sample prices and past projects, follow a three-step process and send a project request through a short form. Clean white and ultramarine design with an illustrated hero that turns a messy spreadsheet into a clear chart, like a consultant's landing page.">
+<title>Hashim Halimi data and AI</title>
+<meta name="claude:search" content="A business website for a freelance data analyst and AI engineer offering dashboards, forecasts and prediction models. Visitors can drop in a spreadsheet and get a free instant data health check with findings and a forecast chart, estimate a project price, compare packages, read case studies and FAQs, and prepare a project request. Deep green and white design with lime and coral accents, like a modern analytics consultancy landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5b5f6b,#a6a9bb);--blue:#1d2bd8;--blue2:light-dark(#1d2bd8,#7d86ff);--line:light-dark(#e3e5ec,#262a3d);--panel:light-dark(#f4f5fa,#151729);--hero:light-dark(#1d2bd8,#121766)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0f1d19,#e8efe9);--soft:light-dark(#4c5c57,#9fb2ab);--panel:light-dark(#f2f6f3,#12211c);--line:light-dark(#dfe7e3,#22352e);--g:#00463c;--g2:light-dark(#00463c,#0f5c4f);--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00463c,#bfe88a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
-p{margin:0 0 1em;max-width:66ch}
-a{color:var(--blue2)}
-.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.2vw,54px)}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--acc)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:12px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-nav b{font-family:Spectral,serif;font-size:20px;margin-right:auto}
-nav a{color:#fff;text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;background:#fff;color:#1d2bd8;font-weight:600;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
-.cta.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-.hero{background:var(--hero);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{color:#dfe2ff;font-size:18px}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.lead{font-size:18px;color:var(--soft)}
+.alt{background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.b1{background:var(--coral);color:#1a0d0a}.b1:hover{filter:brightness(1.06)}
+.b2{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.b3{background:var(--g2);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:9;background:var(--g);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:22px}
+nav .brand{font:700 19px "Inter Tight",sans-serif;margin-right:auto;color:#fff;text-decoration:none}
+nav .brand span{color:var(--lime);font-weight:600}
+nav .links{display:flex;gap:20px}
+nav .links a{color:#e6f5c8;text-decoration:none;font-size:15px}nav .links a:hover{color:#fff;text-decoration:underline}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:900px){nav .links{display:none}}
+
+.hero{background:var(--g);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero p{color:#d6ead4;font-size:18.5px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
 .hero svg{width:100%;height:auto;display:block}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;color:#dfe2ff;font-size:15px}
-.facts strong{display:block;color:#fff;font-family:Spectral,serif;font-size:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:28px}
-.card{background:var(--panel);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(230,245,200,.35);color:#e6f5c8;border-radius:30px;padding:4px 12px;font-size:14px}
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:d 2.2s .4s ease-out forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+.pop{opacity:0;animation:p .6s 1.9s ease-out forwards}@keyframes p{to{opacity:1}}
+
+.strip{background:var(--lime);color:#0f1d19;padding:18px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;font-weight:500}
+.strip b{font-family:"Inter Tight",sans-serif}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.alt .card{background:var(--bg)}
 .card p{color:var(--soft)}
-.card ul{margin:0 0 16px;padding-left:18px}
-.price{font-family:Spectral,serif;font-size:34px;color:var(--blue2);margin-top:auto}
-.price small{font:14px Inter,sans-serif;color:var(--soft)}
-.note{font-size:13.5px;color:var(--soft);margin-top:14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:28px;border-top:3px solid var(--blue2)}
-.steps div{padding:18px 20px 0 0}
-.steps span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue2);color:var(--bg);font-weight:600;margin-top:-36px;margin-bottom:10px}
-.work{display:grid;gap:0;margin-top:24px}
-.work article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.card ul{margin:0 0 16px;padding-left:18px}.card li{margin-bottom:4px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--lime);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px;stroke:#00463c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q{font-size:15px;color:var(--ink);background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:auto}
+
+/* tool */
+.tool{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.drop{border:2px dashed var(--acc);border-radius:16px;padding:26px;text-align:center;background:var(--bg);cursor:pointer}
+.drop.on{background:var(--lime);color:#0f1d19}
+.drop b{display:block;font:700 19px "Inter Tight",sans-serif;margin:8px 0 4px}
+.drop small{color:var(--soft)}
+.tool .side .btn{width:100%;margin-top:12px}
+.priv{font-size:14px;color:var(--soft);margin-top:12px}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,28px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.kpis div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.kpis strong{display:block;font:700 26px "Inter Tight",sans-serif}
+.kpis span{font-size:13.5px;color:var(--soft)}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{grid-template-columns:minmax(0,1fr)}}
+.find{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.find li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.find i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:var(--lime);color:#00463c}
+.find i.w{background:#ffe0da;color:#a3301e}
+#chart{width:100%;height:240px;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--acc)}
+.legend span.f::before{background:var(--coral)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--soft)}
+.bar{height:8px;border-radius:4px;background:var(--line);width:80px;display:inline-block;vertical-align:middle;margin-left:6px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--coral)}
+.empty{color:var(--soft);text-align:center;padding:30px 10px}
+
+/* pricing */
+.price{font:700 38px "Inter Tight",sans-serif;color:var(--acc);margin:6px 0 2px}
+.price small{font:500 15px Inter,sans-serif;color:var(--soft)}
+.card.hot{border:2px solid var(--coral);position:relative}
+.tag{position:absolute;top:-13px;left:22px;background:var(--coral);color:#1a0d0a;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px}
+.card .btn{margin-top:auto}
+.note{font-size:13.5px;color:var(--soft);margin-top:16px}
+
+.est{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:28px;background:var(--g);color:#fff;border-radius:18px;padding:clamp(20px,3vw,36px)}
+.est label{display:grid;gap:6px;font-weight:500;margin-bottom:14px;color:#e6f5c8}
+.est .res{background:rgba(255,255,255,.07);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.est .res strong{font:700 clamp(34px,4.5vw,48px) "Inter Tight",sans-serif;color:var(--lime)}
+.est .res p{color:#d6ead4}
+@media(max-width:760px){.est{grid-template-columns:minmax(0,1fr)}}
+select,input,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+.est select{border:0}
+textarea{min-height:130px;resize:vertical}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:30px}
+.steps div{border-top:3px solid var(--acc);padding-top:16px}
+.steps span{font:700 15px "Inter Tight",sans-serif;color:var(--coral)}
+
+.work article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.work article:first-child{border-top:1px solid var(--line)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tags i{font-style:normal;font-size:13.5px;background:var(--panel);padding:3px 10px;border-radius:20px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;max-width:820px}
-label{display:grid;gap:6px;font-weight:500}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--lime);color:#00463c;margin-bottom:8px}
+@media(max-width:760px){.work article{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about ul{padding-left:18px;margin:0}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{font:600 18px "Inter Tight",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--coral);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--soft)}
+
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;max-width:860px}
+form label{display:grid;gap:6px;font-weight:500}
 .full{grid-column:1/-1}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-textarea{min-height:120px;resize:vertical}
-:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
-form .cta{background:var(--blue);color:#fff;justify-self:start}
-#out{grid-column:1/-1;background:var(--panel);border-radius:10px;padding:16px;display:none;white-space:pre-wrap}
-footer{background:var(--hero);color:#dfe2ff;font-size:15px}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
+#out{grid-column:1/-1;background:var(--panel);border-radius:12px;padding:16px;display:none;white-space:pre-wrap}
+
+.cta{background:var(--coral);color:#1a0d0a}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}
+.cta .btn{background:#0f1d19;color:#fff}
+footer{background:var(--g);color:#d6ead4;font-size:15px}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:760px){.hero .wrap,.work article{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+footer a{color:#e6f5c8}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b>Hashim Halimi</b><span class="links" style="display:flex;gap:20px;flex-wrap:wrap"><a href="#services">Services</a><a href="#process">How it works</a><a href="#work">Work</a></span><a class="cta" href="#contact">Get a quote</a></div></nav>
+<nav><div class="wrap">
+<a class="brand" href="#top">Hashim Halimi <span>Data &amp; AI</span></a>
+<div class="links"><a href="#check">Free check</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#faq">FAQ</a></div>
+<a class="btn b1" href="#contact">Get a quote</a>
+</div></nav>
 
-<header class="hero band"><div class="wrap">
+<header class="hero band" id="top"><div class="wrap">
 <div>
-<h1>Turn your data into answers you can act on</h1>
-<p>I build dashboards, prediction models and clear analysis reports for small businesses, startups and researchers. You get the result, the code and a plain explanation of what it means.</p>
-<div class="row"><a class="cta" href="#contact">Get a free quote</a><a class="cta alt" href="#services">See services</a></div>
-<div class="facts"><div><strong>MSc AI</strong>Nazarbayev University</div><div><strong>Python, SQL, Spark</strong>scikit-learn, PyTorch</div><div><strong>Astana</strong>works remotely worldwide</div></div>
+<h1>Dashboards, forecasts and AI models for growing businesses</h1>
+<p>I turn the spreadsheets and databases you already have into clear answers: what is selling, what will happen next month, and which customers need attention. You get the result, the code and a plain explanation.</p>
+<div class="row"><a class="btn b1" href="#check">Check my data free</a><a class="btn b2" href="#pricing">See prices</a></div>
+<div class="chips"><span>MSc Artificial Intelligence, Nazarbayev University</span><span>Python and SQL</span><span>Machine learning</span><span>Remote, worldwide</span></div>
 </div>
-<svg viewBox="0 0 560 420" role="img" aria-label="A messy spreadsheet turning into a clean dashboard chart">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8eaff"/></linearGradient></defs>
-<ellipse cx="300" cy="398" rx="240" ry="14" fill="#000" opacity=".18"/>
-<g transform="rotate(-6 120 210)">
-<rect x="20" y="70" width="200" height="250" rx="10" fill="#c9cdf7"/>
-<rect x="20" y="70" width="200" height="34" rx="10" fill="#9ea5f0"/>
-<g fill="#7f87e8">
-<rect x="36" y="122" width="60" height="10" rx="3"/><rect x="108" y="122" width="40" height="10" rx="3"/><rect x="160" y="122" width="44" height="10" rx="3" fill="#ff6f59"/>
-<rect x="36" y="148" width="44" height="10" rx="3"/><rect x="108" y="148" width="70" height="10" rx="3"/><rect x="186" y="148" width="18" height="10" rx="3"/>
-<rect x="36" y="174" width="66" height="10" rx="3"/><rect x="108" y="174" width="30" height="10" rx="3" fill="#ff6f59"/><rect x="160" y="174" width="44" height="10" rx="3"/>
-<rect x="36" y="200" width="30" height="10" rx="3"/><rect x="108" y="200" width="54" height="10" rx="3"/><rect x="170" y="200" width="34" height="10" rx="3"/>
-<rect x="36" y="226" width="56" height="10" rx="3"/><rect x="108" y="226" width="20" height="10" rx="3"/><rect x="160" y="226" width="44" height="10" rx="3" fill="#ff6f59"/>
-<rect x="36" y="252" width="40" height="10" rx="3"/><rect x="108" y="252" width="64" height="10" rx="3"/><rect x="186" y="252" width="18" height="10" rx="3"/>
-<rect x="36" y="278" width="62" height="10" rx="3"/><rect x="108" y="278" width="44" height="10" rx="3"/><rect x="160" y="278" width="44" height="10" rx="3"/>
-</g>
-<text x="36" y="93" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="600">raw_data.csv</text>
-</g>
-<path d="M222 210 C250 200 262 196 288 196" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
-<path d="M282 186 L298 196 L282 206 Z" fill="#fff"/>
-<rect x="300" y="40" width="250" height="345" rx="14" fill="url(#g)"/>
-<rect x="300" y="40" width="250" height="345" rx="14" fill="none" stroke="#fff" stroke-width="2"/>
-<text x="320" y="74" fill="#14110f" font-family="Spectral,serif" font-size="19" font-weight="600">Sales forecast</text>
-<text x="320" y="94" fill="#5b5f6b" font-family="Inter,sans-serif" font-size="12">Next 6 months</text>
-<g fill="#1d2bd8"><rect x="324" y="230" width="22" height="60" rx="3" opacity=".55"/><rect x="354" y="210" width="22" height="80" rx="3" opacity=".55"/><rect x="384" y="218" width="22" height="72" rx="3" opacity=".55"/><rect x="414" y="190" width="22" height="100" rx="3"/><rect x="444" y="170" width="22" height="120" rx="3"/><rect x="474" y="148" width="22" height="142" rx="3"/><rect x="504" y="128" width="22" height="162" rx="3" fill="#ff6f59"/></g>
-<line x1="318" y1="291" x2="534" y2="291" stroke="#c9cdf7" stroke-width="2"/>
-<polyline points="335,226 365,204 395,212 425,182 455,160 485,138 515,116" fill="none" stroke="#14110f" stroke-width="2.5"/>
-<circle cx="515" cy="116" r="5" fill="#14110f"/>
-<rect x="320" y="310" width="98" height="56" rx="8" fill="#1d2bd8"/>
-<text x="332" y="332" fill="#dfe2ff" font-family="Inter,sans-serif" font-size="11">Model accuracy</text>
-<text x="332" y="356" fill="#fff" font-family="Spectral,serif" font-size="20" font-weight="600">checked</text>
-<rect x="428" y="310" width="102" height="56" rx="8" fill="#ffe1db"/>
-<text x="440" y="332" fill="#a4301f" font-family="Inter,sans-serif" font-size="11">Errors fixed</text>
-<text x="440" y="356" fill="#14110f" font-family="Spectral,serif" font-size="20" font-weight="600">3 columns</text>
+<svg viewBox="0 0 600 440" role="img" aria-label="A sales dashboard with a forecast line, a customer risk list and key figures">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef7e6"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00463c" stop-opacity=".22"/><stop offset="1" stop-color="#00463c" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="320" cy="424" rx="250" ry="12" fill="#000" opacity=".22"/>
+<rect x="18" y="60" width="200" height="300" rx="14" fill="#0f5c4f"/>
+<g fill="#2f7a6b"><rect x="36" y="90" width="70" height="9" rx="3"/><rect x="118" y="90" width="80" height="9" rx="3"/>
+<rect x="36" y="114" width="54" height="9" rx="3"/><rect x="118" y="114" width="60" height="9" rx="3"/>
+<rect x="36" y="138" width="78" height="9" rx="3"/><rect x="118" y="138" width="44" height="9" rx="3"/>
+<rect x="36" y="162" width="48" height="9" rx="3"/><rect x="118" y="162" width="76" height="9" rx="3"/>
+<rect x="36" y="186" width="66" height="9" rx="3"/><rect x="118" y="186" width="52" height="9" rx="3"/>
+<rect x="36" y="210" width="58" height="9" rx="3"/><rect x="118" y="210" width="70" height="9" rx="3"/>
+<rect x="36" y="234" width="72" height="9" rx="3"/><rect x="118" y="234" width="40" height="9" rx="3"/></g>
+<rect x="160" y="138" width="22" height="9" rx="3" fill="#ff6f59"/><rect x="118" y="210" width="26" height="9" rx="3" fill="#ff6f59"/>
+<rect x="110" y="40" width="470" height="370" rx="18" fill="url(#gl)"/>
+<text x="136" y="80" fill="#0f1d19" font-family="Inter Tight,sans-serif" font-size="20" font-weight="700">Monthly revenue</text>
+<text x="136" y="100" fill="#4c5c57" font-family="Inter,sans-serif" font-size="12.5">Actual and 3-month forecast</text>
+<g fill="#eef7e6" stroke="#dfe7e3"><rect x="430" y="62" width="128" height="40" rx="10"/></g>
+<text x="444" y="87" fill="#00463c" font-family="Inter,sans-serif" font-size="13" font-weight="600">Forecast ready</text>
+<circle cx="546" cy="82" r="5" fill="#ff6f59"/>
+<g stroke="#e3ebe6"><line x1="136" y1="140" x2="556" y2="140"/><line x1="136" y1="190" x2="556" y2="190"/><line x1="136" y1="240" x2="556" y2="240"/></g>
+<path d="M140 250 L180 236 L220 242 L260 214 L300 222 L340 196 L380 184 L420 170 L420 270 L140 270 Z" fill="url(#ar)"/>
+<path class="draw" d="M140 250 L180 236 L220 242 L260 214 L300 222 L340 196 L380 184 L420 170" fill="none" stroke="#00463c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="pop" d="M420 170 L465 158 L510 146 L552 132" fill="none" stroke="#ff6f59" stroke-width="3.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+<path class="pop" d="M420 170 L465 146 L510 128 L552 108 L552 156 L510 164 L465 170 Z" fill="#ff6f59" opacity=".14"/>
+<circle class="pop" cx="552" cy="132" r="6" fill="#ff6f59"/>
+<line x1="136" y1="270" x2="556" y2="270" stroke="#c7d6cf" stroke-width="2"/>
+<g fill="#4c5c57" font-family="Inter,sans-serif" font-size="11"><text x="136" y="288">Jan</text><text x="252" y="288">Apr</text><text x="370" y="288">Jul</text><text x="500" y="288">Oct</text></g>
+<rect x="136" y="306" width="132" height="80" rx="12" fill="#00463c"/>
+<text x="150" y="330" fill="#cfe6c7" font-family="Inter,sans-serif" font-size="12">Best product line</text>
+<text x="150" y="362" fill="#ffffff" font-family="Inter Tight,sans-serif" font-size="22" font-weight="700">Category B</text>
+<rect x="280" y="306" width="132" height="80" rx="12" fill="#e6f5c8"/>
+<text x="294" y="330" fill="#00463c" font-family="Inter,sans-serif" font-size="12">Data quality</text>
+<text x="294" y="362" fill="#0f1d19" font-family="Inter Tight,sans-serif" font-size="22" font-weight="700">3 fixes</text>
+<rect x="424" y="306" width="132" height="80" rx="12" fill="#ffe0da"/>
+<text x="438" y="330" fill="#a3301e" font-family="Inter,sans-serif" font-size="12">Customers at risk</text>
+<g fill="#ff6f59"><circle cx="446" cy="360" r="7"/><circle cx="466" cy="360" r="7" opacity=".75"/><circle cx="486" cy="360" r="7" opacity=".5"/></g>
+<text x="500" y="365" fill="#0f1d19" font-family="Inter Tight,sans-serif" font-size="16" font-weight="700">flagged</text>
 </svg>
 </div></header>
 
-<section id="services" class="band"><div class="wrap">
-<h2>What I can do for you</h2>
-<p>Pick a package, or describe your problem and I'll suggest the right one.</p>
-<div class="grid" id="svc"></div>
-<p class="note">Sample prices for a first version. Each project gets a fixed quote before any work starts.</p>
+<div class="strip"><div class="wrap"><b>Built with</b><span>Python</span><span>SQL</span><span>pandas</span><span>scikit-learn</span><span>PyTorch</span><span>Apache Spark</span></div></div>
+
+<section id="check" class="band alt"><div class="wrap">
+<h2>Try it now: a free health check of your data</h2>
+<p class="lead">Drop in a CSV export from Excel, your shop, your CRM or any system. In a few seconds you see what is in it, what is broken and what it says about your business.</p>
+<div class="tool">
+<div class="side">
+<label class="drop" id="drop" for="file">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+<b>Drop a CSV file here</b><small>or tap to choose one</small>
+</label>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+<button class="btn b3" type="button" id="sample">Use a sample sales file</button>
+<p class="priv">Your file is read inside your browser and never uploaded anywhere.</p>
+</div>
+<div class="out" id="res" aria-live="polite"><div class="empty">Your report appears here. Try the sample sales file to see an example.</div></div>
+</div>
 </div></section>
 
-<section id="process" class="band" style="background:var(--panel)"><div class="wrap">
-<h2>How it works</h2>
+<section id="services" class="band"><div class="wrap">
+<h2>What I build for you</h2>
+<p class="lead">Four ways to put your data to work, each with a clear result you can use the same week.</p>
+<div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Questions my clients bring</h2>
+<p class="lead">If your question sounds like one of these, I can help.</p>
+<div class="grid" id="ind"></div>
+</div></section>
+
+<section id="pricing" class="band"><div class="wrap">
+<h2>Simple packages, fixed prices</h2>
+<p class="lead">You know the price before any work starts. No hourly surprises.</p>
+<div class="grid" id="plans"></div>
+<p class="note">Sample starting prices. Your exact quote depends on the size of your data and your deadline.</p>
+<div class="est">
+<div>
+<h3 style="color:#fff;font-size:24px">Estimate your project</h3>
+<label>What do you need?<select id="e1"></select></label>
+<label>How big is your data?<select id="e2"><option value="1">One file, under 10,000 rows</option><option value="1.3">Several files or up to 100,000 rows</option><option value="1.7">A database or over 100,000 rows</option></select></label>
+<label>When do you need it?<select id="e3"><option value="1">In 2 weeks or more</option><option value="1.25">Within a week</option><option value="1.5">In 3 days or less</option></select></label>
+</div>
+<div class="res"><p style="margin:0">Estimated price</p><strong id="er">$150 to $210</strong><p id="et">Ready in about 5 working days</p><a class="btn b1" href="#contact" id="ego">Ask for this quote</a></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>How we work together</h2>
 <div class="steps" id="steps"></div>
 </div></section>
 
 <section id="work" class="band"><div class="wrap">
 <h2>Recent work</h2>
-<p>Projects from my MSc in Artificial Intelligence. Code links are added as each project goes public.</p>
+<p class="lead">Projects from my Master's in Artificial Intelligence. Code is published on GitHub as each one is finished.</p>
 <div class="work" id="proj"></div>
 </div></section>
 
-<section id="contact" class="band" style="background:var(--panel)"><div class="wrap">
+<section class="band alt"><div class="wrap about">
+<div>
+<h2>Who you will work with</h2>
+<p>I'm Mohammad Hashim Halimi, a data scientist finishing my MSc in Artificial Intelligence at Nazarbayev University in Astana. My research is on risk prediction for intensive care patients, where models have to be accurate, well calibrated and easy for doctors to trust.</p>
+<p>I bring the same care to business data: careful checks, honest accuracy numbers and explanations you can share with your team.</p>
+</div>
+<div class="card">
+<h3>What you can expect</h3>
+<ul>
+<li>One person from start to finish, no handoffs</li>
+<li>A fixed quote before any work starts</li>
+<li>Your data kept private and deleted when we finish, if you want</li>
+<li>Clean code and a written summary with every project</li>
+<li>Replies within one working day</li>
+</ul>
+</div>
+</div></section>
+
+<section id="faq" class="band"><div class="wrap">
+<h2>Common questions</h2>
+<div id="faqs" style="max-width:860px;margin-top:20px"></div>
+</div></section>
+
+<section class="cta band"><div class="wrap"><h2>Have data you are not using yet?</h2><a class="btn" href="#contact">Start with a free quote</a></div></section>
+
+<section id="contact" class="band alt"><div class="wrap">
 <h2>Tell me about your project</h2>
-<p>Describe what you need and I'll reply with a fixed quote, usually within one working day.</p>
+<p class="lead">Describe what you have and what you want to know. I'll reply with a fixed quote and a short plan.</p>
 <form id="f">
 <label>Your name<input id="nm" required autocomplete="name"></label>
 <label>Your email<input id="em" type="email" required autocomplete="email"></label>
-<label>What do you need?<select id="kind"><option>Analysis report</option><option>Dashboard</option><option>Prediction model</option><option>Research statistics</option><option>Not sure yet</option></select></label>
-<label>Budget<select id="bud"><option>Under $200</option><option>$200 to $500</option><option>$500 to $1,000</option><option>Over $1,000</option><option>Not sure</option></select></label>
-<label class="full">Describe your data and your question<textarea id="msg" required placeholder="For example: we have two years of sales in Excel and want to know which products to stock more of."></textarea></label>
-<button class="cta" type="submit">Prepare my request</button>
+<label>Company or project<input id="co" autocomplete="organization"></label>
+<label>What do you need?<select id="kind"></select></label>
+<label class="full">Describe your data and your question<textarea id="msg" required placeholder="For example: we have two years of sales in Excel and want to know which products to stock more of next season."></textarea></label>
+<button class="btn b1" type="submit" style="justify-self:start">Prepare my request</button>
 <div id="out"></div>
 </form>
 </div></section>
 
-<footer class="band"><div class="wrap"><span>Mohammad Hashim Halimi · Data analysis and machine learning</span><span>Astana, Kazakhstan · remote</span></div></footer>
+<footer class="band"><div class="wrap"><span>Mohammad Hashim Halimi · Data analysis and AI</span><span>Astana, Kazakhstan · working remotely worldwide</span></div></footer>
 
 <script>
 {
 const CONTACT = ""; // add your email address here
-const svc = [
- {t:"Analysis report", d:"Send me your spreadsheet or database. I clean it, find what matters and explain it in a short report with charts.", l:["Data cleaning and checks","Key findings in plain words","Charts you can reuse"], p:"$150", u:"from"},
- {t:"Interactive dashboard", d:"A live dashboard your team opens in the browser to track sales, customers or operations.", l:["Built on your data","Filters and charts","Handover and a short guide"], p:"$300", u:"from"},
- {t:"Prediction model", d:"Forecast demand, spot customers likely to leave, or score risk, with an honest check of how well it works.", l:["Model and tested code","Accuracy you can trust","Explanation of what drives it"], p:"$500", u:"from"},
- {t:"Research statistics", d:"For researchers and analysts: the right test, a correct analysis and results written up clearly.", l:["Method advice","Analysis in Python or R","Tables and figures"], p:"$120", u:"from"}
-];
-const steps = [
- ["Tell me the problem","Fill in the form below with what you have and what you want to know."],
- ["Get a fixed quote","I reply with the price, the timeline and what you will receive."],
- ["Receive your result","You get the report, dashboard or model, the code, and a short call to walk through it."]
-];
-const proj = [
- {t:"ICU risk prediction", d:"Predicting patient risk in intensive care from the MIMIC-IV clinical database, with calibrated probabilities and explanations doctors can read. Thesis project, in progress.", g:["Python","SQL","Calibration","Explainability"]},
- {t:"Adult income classification", d:"Logistic regression, decision tree and random forest models on census data, with odds ratios and confidence intervals, plus a PySpark version for larger data.", g:["scikit-learn","PySpark","Statistics"]},
- {t:"Brain tumour segmentation", d:"Team project combining region-specific models into an ensemble for MRI tumour segmentation.", g:["Deep learning","Medical imaging"]},
- {t:"Parallel computing vs Spark", d:"An honest speed comparison of sequential, parallel and Spark code on the same task.", g:["Spark","Benchmarking"]}
-];
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("svc").innerHTML = svc.map(s => `<div class="card"><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul><div class="price"><small>${s.u} </small>${s.p}</div></div>`).join("");
-document.getElementById("steps").innerHTML = steps.map((s,i) => `<div><span>${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
-document.getElementById("proj").innerHTML = proj.map(p => `<article><h3>${p.t}</h3><div><p>${p.d}</p><div class="tags">${p.g.map(x=>`<i>${x}</i>`).join("")}</div></div></article>`).join("");
-const f = document.getElementById("f"), out = document.getElementById("out");
-f.addEventListener("submit", e => {
- e.preventDefault();
- const v = id => document.getElementById(id).value.trim();
- const body = `Name: ${v("nm")}\nEmail: ${v("em")}\nService: ${v("kind")}\nBudget: ${v("bud")}\n\n${v("msg")}`;
- const subj = "Project request: " + v("kind");
- out.style.display = "block";
- if (CONTACT) {
-  const href = `mailto:${CONTACT}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  out.innerHTML = `Your request is ready. <a href="${esc(href)}">Open it in your email app</a>, or send the text below to ${esc(CONTACT)}.<br><br>${esc(body)}<br><br><button type="button" class="cta" id="cp">Copy text</button>`;
- } else {
-  out.innerHTML = `Your request is ready. Contact details are coming soon, so copy the text below for now.<br><br>${esc(body)}<br><br><button type="button" class="cta" id="cp">Copy text</button>`;
+const fmt = n => { const a = Math.abs(n); if (a >= 1e6) return (n/1e6).toFixed(1)+"M"; if (a >= 1e4) return (n/1e3).toFixed(1)+"k"; return Number.isInteger(n) ? n.toLocaleString("en-US") : n.toLocaleString("en-US",{maximumFractionDigits:2}); };
+const ic = {
+ report:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>',
+ dash:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/>',
+ model:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ stats:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/>',
+ shop:'<path d="M4 7h16l-1.5 10h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+ heart:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ rocket:'<path d="M5 19c1-4 3-7 7-11 3-3 6-4 8-4 0 2-1 5-4 8-4 4-7 6-11 7z"/><path d="M9 15l-4-1 2-3M15 9h.01"/>'
+};
+const svg = k => `<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg></div>`;
+
+const svc = [
+ {i:"report",t:"Data analysis report",d:"I clean your data, check it for errors and find the patterns that matter, then explain them in a short report.",l:["Cleaning and error checks","Key findings in plain words","Charts ready for slides"]},
+ {i:"dash",t:"Business dashboard",d:"A live dashboard your team opens in the browser to follow sales, customers or operations every day.",l:["Built on your own data","Filters by date, product or region","Handover and a short guide"]},
+ {i:"model",t:"Forecasts and AI models",d:"Predict demand, spot customers likely to leave or score risk, with honest accuracy numbers.",l:["Tested model and code","Accuracy you can check","What drives each prediction"]},
+ {i:"stats",t:"Research statistics",d:"For researchers and analysts: the right method, a correct analysis and results written up clearly.",l:["Method advice","Analysis in Python","Tables and figures"]}
+];
+$("svc").innerHTML = svc.map(s => `<div class="card">${svg(s.i)}<h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const ind = [
+ {i:"shop",t:"Shops and e-commerce",q:"Which products should we stock more of next month?"},
+ {i:"heart",t:"Clinics and healthcare",q:"Which patients are most likely to need extra care?"},
+ {i:"cap",t:"Schools and training",q:"Which students are falling behind, and why?"},
+ {i:"rocket",t:"Startups",q:"Are our users coming back, and what keeps them?"}
+];
+$("ind").innerHTML = ind.map(s => `<div class="card">${svg(s.i)}<h3>${s.t}</h3><p class="q">“${s.q}”</p></div>`).join("");
+
+const plans = [
+ {t:"Starter report",p:150,u:"",days:5,d:"One dataset, cleaned and analysed, with a written report and charts.",l:["Up to 2 rounds of questions","Delivered in about 5 days"]},
+ {t:"Dashboard",p:350,u:"",days:8,d:"An interactive dashboard on your data, ready for your team.",l:["Up to 6 charts and filters","Delivered in about 8 days"],hot:1},
+ {t:"Forecast or AI model",p:600,u:"",days:12,d:"A tested prediction model with code and a plain-language explanation.",l:["Accuracy report included","Delivered in about 12 days"]},
+ {t:"Monthly data partner",p:250,u:"/month",days:0,d:"Ongoing help: updated reports, new questions answered, models kept fresh.",l:["Up to 10 hours a month","Cancel any month"]}
+];
+$("plans").innerHTML = plans.map(s => `<div class="card${s.hot?" hot":""}">${s.hot?'<span class="tag">Most popular</span>':""}<h3>${s.t}</h3><div class="price"><small>from </small>$${s.p}<small>${s.u}</small></div><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn ${s.hot?"b1":"b3"}" href="#contact" data-k="${s.t}">Choose this</a></div>`).join("");
+
+const kinds = plans.map(p => p.t).concat(["Research statistics","Not sure yet"]);
+$("e1").innerHTML = plans.map((p,i) => `<option value="${i}">${p.t}</option>`).join("");
+$("kind").innerHTML = kinds.map(k => `<option>${k}</option>`).join("");
+const est = () => {
+ const p = plans[+$("e1").value], a = +$("e2").value, b = +$("e3").value;
+ const lo = Math.round(p.p*a*b/10)*10, hi = Math.round(p.p*a*b*1.4/10)*10;
+ $("er").textContent = `$${lo} to $${hi}${p.u}`;
+ const d = p.days ? Math.max(2, Math.round(p.days*a/b)) : 0;
+ $("et").textContent = d ? `Ready in about ${d} working days` : "Billed monthly, cancel any month";
+};
+["e1","e2","e3"].forEach(id => $(id).addEventListener("change", est)); est();
+const pick = k => { $("kind").value = k; };
+$("ego").addEventListener("click", () => pick(plans[+$("e1").value].t));
+document.querySelectorAll("[data-k]").forEach(a => a.addEventListener("click", () => pick(a.dataset.k)));
+
+const steps = [
+ ["Tell me the problem","Send a short message about your data and what you want to know."],
+ ["Get a fixed quote","Within one working day you get the price, the timeline and exactly what you receive."],
+ ["I do the work","You see progress along the way and can ask questions at any point."],
+ ["You get the result","The report, dashboard or model, all the code, and a call to walk you through it."]
+];
+$("steps").innerHTML = steps.map((s,i) => `<div><span>Step ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+
+const proj = [
+ {t:"ICU risk prediction",s:"In progress",d:"Predicting which intensive care patients are at highest risk, using the MIMIC-IV clinical database. The focus is calibrated probabilities and explanations doctors can read.",g:["Python","SQL","Calibration","Explainable AI"]},
+ {t:"Income classification with big data",s:"Finished",d:"Logistic regression, decision tree and random forest models on census data, with odds ratios and confidence intervals, plus a PySpark version that scales to much larger data.",g:["scikit-learn","PySpark","Statistics"]},
+ {t:"Brain tumour segmentation",s:"Team project",d:"Combining region-specific deep learning models into one ensemble to outline tumours in MRI scans.",g:["Deep learning","Medical imaging"]},
+ {t:"Parallel computing vs Spark",s:"Finished",d:"An honest speed comparison of sequential, parallel and Spark code on the same task, showing when big data tools are worth it.",g:["Spark","Benchmarking"]}
+];
+$("proj").innerHTML = proj.map(p => `<article><div><span class="st">${p.s}</span><h3>${p.t}</h3></div><div><p>${p.d}</p><div class="tags">${p.g.map(x=>`<i>${x}</i>`).join("")}</div></div></article>`).join("");
+
+const faqs = [
+ ["Is my data safe?","Your data is used only for your project. I can sign a confidentiality agreement, and I delete your files when the project ends if you ask. The free health check on this page runs in your browser and sends nothing anywhere."],
+ ["What kind of data can you work with?","Excel and CSV files, Google Sheets, exports from shop and CRM systems, and SQL databases. If you are not sure, send a description and I'll tell you."],
+ ["I don't know exactly what I need. Can you still help?","Yes. Most projects start with a vague question. Choose 'Not sure yet' in the form and describe your situation, and I'll suggest the smallest useful first step."],
+ ["How do I pay?","You get a fixed quote first. Payment details and terms are agreed before work starts."],
+ ["Do you only work with companies in Kazakhstan?","No. I work remotely with clients anywhere, and I'm based in Astana."]
+];
+$("faqs").innerHTML = faqs.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+/* ---------- data health check ---------- */
+let last = "";
+const parse = text => {
+ text = text.replace(/^﻿/, "");
+ const first = text.slice(0, text.indexOf("\n") > 0 ? text.indexOf("\n") : text.length);
+ const cnt = ch => first.split(ch).length;
+ const dl = [",",";","\t"].sort((a,b) => cnt(b)-cnt(a))[0];
+ const rows = []; let row = [], cur = "", q = false;
+ for (let i = 0; i < text.length; i++) {
+  const c = text[i];
+  if (q) { if (c === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+  else if (c === '"') q = true;
+  else if (c === dl) { row.push(cur); cur = ""; }
+  else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(cur); cur = ""; if (row.length > 1 || row[0] !== "") rows.push(row); row = []; if (rows.length > 200001) break; }
+  else cur += c;
  }
- document.getElementById("cp").onclick = ev => {
-  navigator.clipboard.writeText(body).then(() => { ev.target.textContent = "Copied"; }).catch(() => { ev.target.textContent = "Select and copy the text above"; });
- };
+ if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+ const head = (rows.shift() || []).map((h,i) => h.trim() || `column ${i+1}`);
+ return {head, rows};
+};
+const isNum = v => v !== "" && /^-?[\d\s]*[.,]?\d+(e-?\d+)?$/i.test(v.replace(/[$€£₸%]/g,"").trim());
+const toNum = v => parseFloat(v.replace(/[$€£₸%\s]/g,"").replace(",", "."));
+const toDate = v => {
+ let m = v.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/); if (m) return new Date(+m[1], m[2]-1, +m[3]);
+ m = v.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/); if (m) return new Date(+m[3], m[2]-1, +m[1]);
+ m = v.match(/^(\d{4})-(\d{2})$/); if (m) return new Date(+m[1], m[2]-1, 1);
+ return null;
+};
+const analyse = ({head, rows}) => {
+ const n = rows.length, cols = head.map((h,j) => {
+  const vals = rows.map(r => (r[j] ?? "").trim());
+  const filled = vals.filter(v => v !== "" && !/^(na|n\/a|null|nan|none|-)$/i.test(v));
+  const miss = n - filled.length;
+  const uniq = new Set(filled.slice(0, 50000)).size;
+  let type = "text", nums = null, dates = null;
+  if (filled.length && filled.filter(isNum).length >= .9*filled.length) { type = "number"; nums = vals.map(v => isNum(v) ? toNum(v) : NaN); }
+  else if (filled.length && filled.slice(0,500).filter(v => toDate(v)).length >= .9*Math.min(500, filled.length)) { type = "date"; dates = vals.map(toDate); }
+  const c = {name:h, type, miss, uniq, filled:filled.length, nums, dates, vals};
+  if (nums) {
+   const s = nums.filter(x => !isNaN(x)).sort((a,b) => a-b);
+   const qt = p => s[Math.min(s.length-1, Math.floor(p*(s.length-1)))];
+   const mean = s.reduce((a,b) => a+b, 0)/s.length;
+   const q1 = qt(.25), q3 = qt(.75), iqr = q3-q1;
+   Object.assign(c, {min:s[0], max:s[s.length-1], mean, med:qt(.5), out: iqr > 0 ? s.filter(x => x < q1-3*iqr || x > q3+3*iqr).length : 0});
+  }
+  return c;
+ });
+ const seen = new Set(); let dup = 0;
+ for (const r of rows.slice(0, 100000)) { const k = r.join("\u0001"); if (seen.has(k)) dup++; else seen.add(k); }
+ return {n, cols, dup};
+};
+const pearson = (a, b) => {
+ let n=0,sa=0,sb=0,sab=0,saa=0,sbb=0;
+ for (let i = 0; i < a.length; i++) { const x=a[i], y=b[i]; if (isNaN(x)||isNaN(y)) continue; n++; sa+=x; sb+=y; sab+=x*y; saa+=x*x; sbb+=y*y; }
+ if (n < 10) return 0; const d = Math.sqrt((n*saa-sa*sa)*(n*sbb-sb*sb)); return d ? (n*sab-sa*sb)/d : 0;
+};
+let series = null;
+const report = (data, label) => {
+ const {n, cols, dup} = analyse(data);
+ if (!n || !cols.length) { $("res").innerHTML = '<div class="empty">This file looks empty. Try a CSV with a header row and some data.</div>'; return; }
+ const cells = n*cols.length, missAll = cols.reduce((a,c) => a+c.miss, 0);
+ const num = cols.filter(c => c.type === "number"), dat = cols.find(c => c.type === "date");
+ const main = ["revenue","sales","amount","total","income","profit","sum","units","qty","quantity","count"].map(w => num.find(c => c.name.toLowerCase().includes(w))).find(Boolean) || num[0];
+ const cat = cols.filter(c => c.type === "text" && c.uniq >= 2 && c.uniq <= 40).sort((a,b) => a.uniq-b.uniq)[0];
+ const f = [];
+ const worst = [...cols].sort((a,b) => b.miss-a.miss)[0];
+ if (worst.miss) f.push(["w", `<b>${esc(worst.name)}</b> is empty in ${fmt(worst.miss)} rows (${(100*worst.miss/n).toFixed(1)}%). Gaps like this can skew totals and break models.`]);
+ else f.push(["", "No missing values. That is rare and makes analysis faster."]);
+ if (dup) f.push(["w", `${fmt(dup)} rows are exact duplicates. They may be counted twice in your reports.`]);
+ const outc = num.filter(c => c.out).sort((a,b) => b.out-a.out)[0];
+ if (outc) f.push(["w", `<b>${esc(outc.name)}</b> has ${fmt(outc.out)} extreme values far from the rest. Worth checking for typing errors.`]);
+ series = null;
+ if (dat && main) {
+  const m = new Map();
+  dat.dates.forEach((d,i) => { const v = main.nums[i]; if (!d || isNaN(v)) return; const k = d.getFullYear()*12 + d.getMonth(); m.set(k, (m.get(k)||0) + v); });
+  const keys = [...m.keys()].sort((a,b) => a-b);
+  if (keys.length >= 4) {
+   const full = []; for (let k = keys[0]; k <= keys[keys.length-1]; k++) full.push([k, m.get(k) || 0]);
+   const fit = full.slice(-12), xs = fit.map((_,i) => i), ys = fit.map(p => p[1]);
+   const xm = (xs.length-1)/2, ym = ys.reduce((a,b) => a+b, 0)/ys.length;
+   const sl = xs.reduce((a,x,i) => a+(x-xm)*(ys[i]-ym), 0) / xs.reduce((a,x) => a+(x-xm)**2, 0);
+   const fc = [1,2,3].map(h => Math.max(0, ym + sl*(xs.length-1+h-xm)));
+   const lastK = full[full.length-1][0];
+   series = {name: main.name, act: full.slice(-18), fc: fc.map((v,i) => [lastK+i+1, v])};
+   const ch = ym ? 100*sl/ym : 0;
+   f.push([ch < -1 ? "w" : "", `<b>${esc(main.name)}</b> is ${Math.abs(ch) < 1 ? "flat" : ch > 0 ? "growing" : "falling"} by about ${Math.abs(ch).toFixed(1)}% of an average month, each month. If the trend holds, the next 3 months total about ${fmt(Math.round(fc.reduce((a,b) => a+b, 0)))}.`]);
+  }
+ }
+ if (cat && main) {
+  const g = new Map(); cat.vals.forEach((v,i) => { const x = main.nums[i]; if (v && !isNaN(x)) g.set(v, (g.get(v)||0) + x); });
+  const tot = [...g.values()].reduce((a,b) => a+b, 0), top = [...g.entries()].sort((a,b) => b[1]-a[1])[0];
+  if (top && tot > 0) f.push(["", `<b>${esc(top[0])}</b> brings ${(100*top[1]/tot).toFixed(0)}% of all ${esc(main.name)} across ${g.size} values of ${esc(cat.name)}.`]);
+ }
+ if (num.length >= 2) {
+  let best = null; const L = num.slice(0, 10);
+  for (let i = 0; i < L.length; i++) for (let j = i+1; j < L.length; j++) { const r = pearson(L[i].nums, L[j].nums); if (Math.abs(r) < .999 && (!best || Math.abs(r) > Math.abs(best.r))) best = {a:L[i].name, b:L[j].name, r}; }
+  if (best && Math.abs(best.r) >= .3) f.push(["", `<b>${esc(best.a)}</b> and <b>${esc(best.b)}</b> move ${best.r > 0 ? "together" : "in opposite directions"} (correlation ${best.r.toFixed(2)}). A model could use this to predict one from the other.`]);
+ }
+ const q = Math.max(0, Math.round(100 - 100*missAll/cells - 100*dup/n - (outc ? 5 : 0)));
+ $("res").innerHTML = `<h3>${esc(label)}</h3>
+<div class="kpis"><div><strong>${fmt(n)}</strong><span>rows</span></div><div><strong>${cols.length}</strong><span>columns</span></div><div><strong>${(100*missAll/cells).toFixed(1)}%</strong><span>cells empty</span></div><div><strong>${q}/100</strong><span>quality score</span></div></div>
+<h3>What your data says</h3><ul class="find">${f.map(x => `<li><i class="${x[0]}">${x[0] ? "!" : "✓"}</i><span>${x[1]}</span></li>`).join("")}</ul>
+${series ? `<h3>${esc(series.name)} by month, with forecast</h3><svg id="chart" role="img" aria-label="Monthly totals with a three-month forecast"></svg><div class="legend"><span>Actual</span><span class="f">Forecast, simple trend</span></div>` : ""}
+<h3>Columns</h3><div class="scroll"><table class="stack"><thead><tr><th>Column</th><th>Type</th><th>Empty</th><th>Distinct</th><th>Range</th></tr></thead><tbody>${cols.slice(0,30).map(c => `<tr><td>${esc(c.name)}</td><td>${c.type}</td><td>${(100*c.miss/n).toFixed(1)}%<span class="bar"><b style="width:${(100*c.miss/n).toFixed(1)}%"></b></span></td><td>${fmt(c.uniq)}</td><td>${c.type === "number" ? `${fmt(c.min)} to ${fmt(c.max)}` : ""}</td></tr>`).join("")}</tbody></table></div>
+<p style="margin-top:20px">This is an automatic first look. A full analysis checks the causes, builds a proper forecast and turns it into decisions.</p>
+<a class="btn b1" href="#contact" id="send">Get the full analysis</a>`;
+ last = `Data health check: ${label}\nRows: ${n}, columns: ${cols.length}, empty cells: ${(100*missAll/cells).toFixed(1)}%, quality score: ${q}/100\n` + f.map(x => "- " + x[1].replace(/<[^>]+>/g, "")).join("\n");
+ $("send").addEventListener("click", () => { pick("Not sure yet"); if (!$("msg").value) $("msg").value = "I'd like a full analysis of my data.\n\n" + last; });
+ if (series) draw();
+};
+const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const draw = () => {
+ const s = $("chart"); if (!s || !series) return;
+ const W = s.clientWidth || 600, H = 240, pl = 8, pb = 24, pt = 10;
+ const all = series.act.concat(series.fc), mx = Math.max(...all.map(p => p[1])) || 1;
+ const bw = (W - pl*2) / all.length, cs = getComputedStyle(document.body);
+ s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+ s.innerHTML = all.map((p,i) => { const h = (H-pb-pt)*p[1]/mx, x = pl + i*bw + bw*.15, fc = i >= series.act.length;
+  const lab = (i % Math.ceil(all.length/8) === 0 || fc) ? `<text x="${x + bw*.35}" y="${H-6}" text-anchor="middle" font-size="11" fill="${cs.getPropertyValue("--soft")}">${mo[p[0]%12]}</text>` : "";
+  return `<rect x="${x}" y="${H-pb-h}" width="${bw*.7}" height="${h}" rx="3" fill="${fc ? "#ff6f59" : "var(--acc)"}" opacity="${fc ? .85 : 1}"><title>${mo[p[0]%12]} ${Math.floor(p[0]/12)}: ${fmt(Math.round(p[1]))}</title></rect>${lab}`; }).join("");
+};
+const chartObs = new ResizeObserver(() => draw()); chartObs.observe($("res"));
+
+const load = file => {
+ if (file.size > 60e6) { $("res").innerHTML = '<div class="empty">This file is over 60 MB. For files this large, send it to me and I will run the check for you.</div>'; return; }
+ $("res").innerHTML = '<div class="empty">Reading your file…</div>';
+ const r = new FileReader();
+ r.onload = () => { try { report(parse(String(r.result)), file.name); } catch (e) { $("res").innerHTML = '<div class="empty">I could not read this file. Save it as CSV (comma or semicolon separated) and try again.</div>'; } };
+ r.readAsText(file);
+};
+$("file").addEventListener("change", e => { if (e.target.files[0]) load(e.target.files[0]); });
+const dz = $("drop");
+["dragenter","dragover"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add("on"); }));
+["dragleave","drop"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove("on"); }));
+dz.addEventListener("drop", e => { const fl = e.dataTransfer.files[0]; if (fl) load(fl); });
+
+const makeSample = () => {
+ let s = 7; const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
+ const prods = [["Coffee beans","Grocery",9.5],["Green tea","Grocery",6],["Desk lamp","Home",24],["Notebook","Office",3.5],["Headphones","Electronics",45],["Phone case","Electronics",12]];
+ const stores = ["Astana Center","Almaty Mall","Online"], L = ["date,store,product,category,units,unit_price,revenue,customer_rating"];
+ for (let m = 0; m < 18; m++) for (let d = 1; d <= 28; d += 3) for (const st of stores) {
+  const p = prods[Math.floor(rnd()*prods.length)];
+  const u = Math.max(1, Math.round((6 + m*.45 + (st === "Online" ? 4 : 0) + (m%12 === 10 || m%12 === 11 ? 5 : 0)) * (.6 + rnd()*.8)));
+  const date = `${2025 + Math.floor(m/12)}-${String(m%12+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const rating = rnd() < .12 ? "" : (3 + rnd()*2).toFixed(1);
+  const units = rnd() < .004 ? u*40 : u;
+  L.push(`${date},${st},${p[0]},${p[1]},${units},${p[2]},${(units*p[2]).toFixed(2)},${rating}`);
+  if (rnd() < .01) L.push(L[L.length-1]);
+ }
+ return L.join("\n");
+};
+$("sample").addEventListener("click", () => report(parse(makeSample()), "Sample: shop sales, 18 months"));
+
+$("f").addEventListener("submit", e => {
+ e.preventDefault();
+ const v = id => $(id).value.trim();
+ const body = `Name: ${v("nm")}\nEmail: ${v("em")}\nCompany: ${v("co") || "-"}\nService: ${v("kind")}\n\n${v("msg")}`;
+ const out = $("out"); out.style.display = "block";
+ if (CONTACT) {
+  const href = `mailto:${CONTACT}?subject=${encodeURIComponent("Project request: " + v("kind"))}&body=${encodeURIComponent(body)}`;
+  out.innerHTML = `Your request is ready. <a href="${esc(href)}">Open it in your email app</a>, or send the text below to ${esc(CONTACT)}.<br><br>${esc(body)}<br><br><button type="button" class="btn b3" id="cp">Copy text</button>`;
+ } else {
+  out.innerHTML = `Your request is ready. Contact details are coming soon, so copy the text below for now.<br><br>${esc(body)}<br><br><button type="button" class="btn b3" id="cp">Copy text</button>`;
+ }
+ $("cp").onclick = ev => navigator.clipboard.writeText(body).then(() => { ev.target.textContent = "Copied"; }).catch(() => { ev.target.textContent = "Select and copy the text above"; });
 });
 }
 </script>

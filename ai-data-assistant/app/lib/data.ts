@@ -91,10 +91,11 @@ export function buildDataset(raw: unknown[][], name: string): Dataset {
 
 const SHEETJS = "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs";
 
-export async function readFile(file: File): Promise<Dataset> {
+// Returns every sheet that holds a table, biggest first.
+export async function readFile(file: File): Promise<Dataset[]> {
   const ext = (file.name.split(".").pop() || "").toLowerCase();
   if (file.size > 30e6) throw new Error("This file is larger than 30 MB. Please upload a smaller file.");
-  if (["csv", "tsv", "txt"].includes(ext)) return buildDataset(parseCSV(await file.text()), file.name);
+  if (["csv", "tsv", "txt"].includes(ext)) return [buildDataset(parseCSV(await file.text()), file.name)];
   if (!["xlsx", "xls", "xlsm", "ods"].includes(ext)) throw new Error(`Files ending in .${ext} aren't supported. Upload an Excel (.xlsx, .xls) or CSV file.`);
   let XLSX: any;
   try { XLSX = await import(/* @vite-ignore */ SHEETJS); }
@@ -103,12 +104,14 @@ export async function readFile(file: File): Promise<Dataset> {
   try { wb = XLSX.read(new Uint8Array(await file.arrayBuffer()), { type: "array", cellDates: true }); }
   catch { throw new Error("This Excel file couldn't be opened. It may be password-protected or damaged."); }
   let lastErr: Error | null = null;
+  const out: Dataset[] = [];
   for (const sn of wb.SheetNames) {
     const raw = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: "" }) as unknown[][];
-    try { return buildDataset(raw, wb.SheetNames.length > 1 ? `${file.name} (sheet ${sn})` : file.name); }
+    try { out.push(buildDataset(raw, wb.SheetNames.length > 1 ? `${file.name} (sheet ${sn})` : file.name)); }
     catch (e) { lastErr = e as Error; }
   }
-  throw lastErr ?? new Error("I couldn't find a table in this workbook.");
+  if (!out.length) throw lastErr ?? new Error("I couldn't find a table in this workbook.");
+  return out.sort((a, b) => b.rows.length * b.columns.length - a.rows.length * a.columns.length);
 }
 
 export type Profile = {

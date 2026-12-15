@@ -31,7 +31,7 @@ echo "GEMINI_API_KEY=your-key-here" > .dev.vars
 npm run dev
 ```
 
-Set `GEMINI_API_KEY` as an environment variable or secret wherever you host it. Never commit it. Optional: `GEMINI_MODEL` (default `gemini-2.5-flash`).
+Set `GEMINI_API_KEY` as an environment variable or secret wherever you host it. Never commit it. Optional: `GEMINI_MODEL`. Without it, the app tries `gemini-3.5-flash-lite`, then `gemini-flash-latest`, then `gemini-3.8-flash`.
 
 Without a key, uploading and previewing files works, and questions show that the AI isn't connected yet.
 

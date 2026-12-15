@@ -14,6 +14,7 @@ export const Route = createFileRoute("/app")({
 
 function AppPage() {
   const [ds, setDs] = useState<Dataset | null>(null);
+  const [sheets, setSheets] = useState<Dataset[]>([]);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
   const [q, setQ] = useState("");
@@ -22,7 +23,7 @@ function AppPage() {
 
   const open = async (f: File) => {
     setErr(""); setLoading(true);
-    try { setDs(await readFile(f)); setTurns([]); }
+    try { const all = await readFile(f); setSheets(all); setDs(all[0]); setTurns([]); }
     catch (e) { setErr((e as Error).message); }
     finally { setLoading(false); }
   };
@@ -66,13 +67,21 @@ function AppPage() {
               <span className="block text-lg font-semibold">{loading ? "Reading your file…" : "Choose or drop a file"}</span>
               <input type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv,.tsv,.txt" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) open(f); e.target.value = ""; }} />
             </label>
-            <button className="underline text-sm" onClick={() => { setErr(""); setDs(sampleData()); setTurns([]); }}>No file to hand? Use made-up sample shop data</button>
+            <button className="underline text-sm" onClick={() => { setErr(""); setSheets([]); setDs(sampleData()); setTurns([]); }}>No file to hand? Use made-up sample shop data</button>
             {err && <p className="rounded-lg bg-red-50 text-red-900 px-4 py-3">{err}</p>}
           </div>
         ) : (
           <>
             <section className="space-y-3">
               <h1 className="text-2xl font-bold">{ds.name}</h1>
+              {sheets.length > 1 && (
+                <label className="flex flex-wrap items-center gap-2 text-sm">
+                  Sheet:
+                  <select className="rounded-md border bg-background px-3 py-2 text-base" value={sheets.indexOf(ds)} onChange={(e) => { setDs(sheets[+e.target.value]); setTurns([]); }}>
+                    {sheets.map((s, i) => <option key={s.name} value={i}>{s.name.replace(/^.*\(sheet (.*)\)$/, "$1")} ({s.rows.length} rows)</option>)}
+                  </select>
+                </label>
+              )}
               <p className="text-sm text-muted-foreground">{ds.rows.length.toLocaleString("en-US")} rows · {ds.columns.length} columns: {ds.columns.map((c) => `${c.name} (${c.type})`).join(", ")}</p>
               <details>
                 <summary className="cursor-pointer text-sm">Preview the first rows</summary>

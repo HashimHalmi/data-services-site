@@ -1,14 +1,34 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { Plan, Profile } from "../lib/data";
 
-const MODEL = () => process.env.GEMINI_MODEL || "gemini-2.5-flash";
+// Gemini 2.5 models are only served to accounts that used them before, so new keys get 404.
+// Try the model set in GEMINI_MODEL first, then current models in order.
+const MODELS = () => [process.env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash"].filter(Boolean) as string[];
+let workingModel: string | null = null;
 
 type Ok<T> = { ok: true; data: T } | { ok: false; error: string };
 
 async function gemini(prompt: string, json: boolean): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("NO_KEY");
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL()}:generateContent`, {
+  const list = workingModel ? [workingModel] : MODELS();
+  let last: Error = new Error("AI_404");
+  for (const model of list) {
+    try {
+      const text = await callModel(model, key, prompt, json);
+      workingModel = model;
+      return text;
+    } catch (e) {
+      last = e as Error;
+      if (last.message !== "AI_404") throw last;
+      if (workingModel) { workingModel = null; return gemini(prompt, json); }
+    }
+  }
+  throw last;
+}
+
+async function callModel(model: string, key: string, prompt: string, json: boolean): Promise<string> {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
@@ -17,13 +37,20 @@ async function gemini(prompt: string, json: boolean): Promise<string> {
     }),
   });
   if (r.status === 429) throw new Error("BUSY");
-  if (!r.ok) throw new Error(`AI_${r.status}`);
+  if (!r.ok) {
+    const body = await r.text();
+    console.error("Gemini error", r.status, model, body.slice(0, 500));
+    throw new Error(`AI_${r.status}`);
+  }
   const j: any = await r.json();
   return (j.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || "").join("");
 }
 
 const friendly = (e: unknown) => {
   const m = (e as Error)?.message || "";
+  if (m === "AI_400" || m === "AI_401" || m === "AI_403") return "The AI key was refused. Check that GEMINI_API_KEY is a valid key from Google AI Studio.";
+  if (m === "AI_404") return "None of the Gemini models this app uses are available to this key. Set GEMINI_MODEL to a model listed in Google AI Studio.";
+  if (m.startsWith("AI_")) return `The AI request failed (${m.slice(3)}). Please try again in a minute.`;
   if (m === "NO_KEY") return "The AI isn't connected yet. The app owner needs to add a GEMINI_API_KEY secret.";
   if (m === "BUSY") return "The AI is busy or the free limit was reached. Please wait a minute and try again.";
   return "The AI couldn't answer just now. Please try again.";
